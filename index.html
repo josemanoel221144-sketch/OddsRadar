@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d12">
+<title>OddsRadar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d12;color:#f4f7fa;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#101a22;border-bottom:1px solid #26343c}
+.logo{font-size:27px;font-weight:bold;color:#20e58a}
+.logo span{color:white}
+header p{color:#94a5ae;font-size:13px;margin-bottom:0}
+main{padding:18px;max-width:700px;margin:auto}
+h2{font-size:19px;margin:25px 0 13px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#121e27;border:1px solid #263a43;border-radius:13px;padding:16px}
+.number{font-size:25px;font-weight:bold;color:#20e58a}
+.small{font-size:12px;color:#9aabb5;margin-top:7px}
+.panel{background:#121e27;border:1px solid #263a43;border-radius:13px;padding:16px;margin-bottom:12px}
+.tag{font-size:11px;color:#20e58a;background:#123629;padding:6px 9px;border-radius:20px}
+button{background:#173b2d;color:#20e58a;border:1px solid #246747;padding:11px 14px;border-radius:9px;font-weight:bold}
+button:active{opacity:.7}
+nav{display:flex;gap:8px;overflow:auto;margin:15px 0}
+nav button{white-space:nowrap}
+nav button.active{background:#20e58a;color:#06130c}
+.muted{color:#9aabb5;font-size:13px;line-height:1.5}
+footer{text-align:center;color:#71818b;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">◉ Odds<span>Radar</span></div>
+  <p>Central de análise esportiva</p>
+</header>
+
+<main>
+  <div class="panel">
+    <span class="tag">PAINEL PRINCIPAL</span>
+    <h2>Bem-vindo ao OddsRadar!</h2>
+    <p class="muted">Acompanhe estatísticas, resultados e análises de futebol em um só lugar.</p>
+  </div>
+
+  <h2>Visão geral</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="number" id="games">0</div>
+      <div class="small">Jogos cadastrados</div>
+    </div>
+    <div class="card">
+      <div class="number" id="live">0</div>
+      <div class="small">Jogos ao vivo</div>
+    </div>
+    <div class="card">
+      <div class="number">24h</div>
+      <div class="small">Acompanhamento</div>
+    </div>
+    <div class="card">
+      <div class="number">ON</div>
+      <div class="small">Sistema iniciado</div>
+    </div>
+  </div>
+
+  <h2>Central de futebol</h2>
+  <nav>
+    <button class="active" onclick="showTab('today',this)">Jogos</button>
+    <button onclick="showTab('stats',this)">Estatísticas</button>
+    <button onclick="showTab('about',this)">Sobre</button>
+  </nav>
+
+  <section id="today">
+    <div class="panel">
+      <span class="tag">DEMONSTRAÇÃO</span>
+      <h3>Jogos de futebol</h3>
+      <p class="muted">Ainda não há uma fonte de dados esportivos conectada.</p>
+      <p class="muted">Quando conectarmos uma API, poderemos mostrar partidas, horários, placares e estatísticas reais.</p>
+    </div>
+  </section>
+
+  <section id="stats" hidden>
+    <div class="panel">
+      <h3>Estatísticas</h3>
+      <p class="muted">Esta área será preenchida com dados reais após a conexão com uma API esportiva.</p>
+      <p class="muted">As probabilidades serão estimativas estatísticas, não garantias de resultados.</p>
+    </div>
+  </section>
+
+  <section id="about" hidden>
+    <div class="panel">
+      <h3>Sobre o OddsRadar</h3>
+      <p class="muted">Projeto de análise esportiva para organizar informações e estatísticas de partidas.</p>
+      <p class="muted">Os dados demonstrativos não representam partidas reais ou sinais de apostas.</p>
+    </div>
+  </section>
+
+  <h2>Conexão de dados</h2>
+  <div class="panel">
+    <span class="tag">AGUARDANDO CONFIGURAÇÃO</span>
+    <p class="muted">Próxima etapa: conectar uma fonte gratuita de dados de futebol para receber informações atualizadas.</p>
+  </div>
+</main>
+
+<footer>OddsRadar © 2026 · Plataforma de análise esportiva</footer>
+
+<script>
+function showTab(id,button){
+  document.querySelectorAll('main section').forEach(s=>s.hidden=true);
+  document.getElementById(id).hidden=false;
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+}
+</script>
+</body>
+</html>
